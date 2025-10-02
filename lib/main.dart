@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_workshop/practice_1/hello_app.dart';
 import 'package:flutter_workshop/practice_2/list_app.dart';
+import 'package:flutter_workshop/practice_3/notes_app.dart';
 
 // void main() => runApp(HelloApp());
-void main() => runApp(ListApp());
+// void main() => runApp(ListApp());
+void main() => runApp(NotesApp());
