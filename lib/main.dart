@@ -7,6 +7,8 @@ import 'package:flutter_workshop/practice_5/di.dart';
 import 'package:flutter_workshop/practice_5/notes_app.dart';
 import 'package:flutter_workshop/practice_6/di.dart';
 import 'package:flutter_workshop/practice_6/notes_app.dart';
+import 'package:flutter_workshop/practice_7/api_app.dart';
+import 'package:flutter_workshop/practice_7/di.dart';
 
 // void main() => runApp(HelloApp());
 // void main() => runApp(ListApp());
@@ -16,7 +18,11 @@ import 'package:flutter_workshop/practice_6/notes_app.dart';
 //   configureDependencies();
 //   runApp(GetItBlocNotesApp());
 // }
-void main() {
-  configureCodeGenDependencies();
-  runApp(CodeGenGetItBlocNotesApp());
+// void main() {
+//   configureCodeGenDependencies();
+//   runApp(CodeGenGetItBlocNotesApp());
+// }
+void main() async {
+  configureApiDependencies();
+  testApi();
 }
