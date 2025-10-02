@@ -3,8 +3,10 @@ import 'package:flutter_workshop/practice_1/hello_app.dart';
 import 'package:flutter_workshop/practice_2/list_app.dart';
 import 'package:flutter_workshop/practice_3/notes_app.dart';
 import 'package:flutter_workshop/practice_4/notes_app.dart';
+import 'package:flutter_workshop/practice_5/notes_app.dart';
 
 // void main() => runApp(HelloApp());
 // void main() => runApp(ListApp());
 // void main() => runApp(NotesApp());
-void main() => runApp(BlocNotesApp());
+// void main() => runApp(BlocNotesApp());
+void main() => runApp(GetItBlocNotesApp());
