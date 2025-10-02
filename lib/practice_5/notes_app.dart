@@ -4,28 +4,25 @@ import 'package:flutter_workshop/practice_5/bloc/add_note_bloc.dart';
 import 'package:flutter_workshop/practice_5/bloc/note_bloc.dart';
 import 'package:flutter_workshop/practice_5/bloc/notes_bloc.dart';
 import 'package:flutter_workshop/practice_5/bloc/update_note_bloc.dart';
+import 'package:flutter_workshop/practice_5/di.dart';
 import 'package:flutter_workshop/practice_5/model/note.dart';
-import 'package:flutter_workshop/practice_5/repository/note_repository.dart';
 
 class GetItBlocNotesApp extends StatelessWidget {
   const GetItBlocNotesApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider(
-      create: (context) => NoteRepository(),
-      child: MaterialApp(
-        home: HomePage(),
-        onGenerateRoute: (settings) => switch (settings.name) {
-          '/edit' => MaterialPageRoute<String?>(
-            builder: (context) => DetailsPage.edit(settings.arguments as String),
-          ),
-          '/create' => MaterialPageRoute<String?>(
-            builder: (context) => DetailsPage.create(),
-          ),
-          _ => null,
-        },
-      ),
+    return MaterialApp(
+      home: HomePage(),
+      onGenerateRoute: (settings) => switch (settings.name) {
+        '/edit' => MaterialPageRoute<String?>(
+          builder: (context) => DetailsPage.edit(settings.arguments as String),
+        ),
+        '/create' => MaterialPageRoute<String?>(
+          builder: (context) => DetailsPage.create(),
+        ),
+        _ => null,
+      },
     );
   }
 }
@@ -36,7 +33,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => NotesBloc(context.read())..add(NotesEventLoad()),
+      create: (_) => getIt.get<NotesBloc>()..add(NotesEventLoad()),
       child: BlocBuilder<NotesBloc, NotesState>(
         builder: (context, state) => Scaffold(
           appBar: AppBar(
@@ -93,14 +90,14 @@ class DetailsPage extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (context) {
-            final bloc = NoteBloc(context.read());
+          create: (_) {
+            final bloc = getIt.get<NoteBloc>();
             if (id != null) bloc.add(NoteEventLoad(id!));
             return bloc;
           },
         ),
-        BlocProvider(create: (context) => AddNoteBloc(context.read())),
-        BlocProvider(create: (context) => UpdateNoteBloc(context.read())),
+        BlocProvider(create: (_) => getIt.get<AddNoteBloc>()),
+        BlocProvider(create: (_) => getIt.get<UpdateNoteBloc>()),
       ],
       child: MultiBlocListener(
         listeners: [
