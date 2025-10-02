@@ -1,8 +1,10 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter_workshop/practice_6/repository/note_repository.dart';
+import 'package:injectable/injectable.dart';
 
 import '../model/note.dart';
 
+@injectable
 class NotesBloc extends Bloc<NotesEvent, NotesState> {
   final NoteRepository repository;
 

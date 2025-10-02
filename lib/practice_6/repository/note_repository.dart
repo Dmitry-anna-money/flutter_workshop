@@ -1,7 +1,9 @@
 import 'dart:math';
 
 import 'package:flutter_workshop/practice_6/model/note.dart';
+import 'package:injectable/injectable.dart';
 
+@lazySingleton
 class NoteRepository {
   final List<Note> notes = [];
 
